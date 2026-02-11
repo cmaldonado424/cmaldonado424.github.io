@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christian | Senior Data Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg-deep: #080b12;
+    --bg: #0c1019;
+    --bg-card: #111722;
+    --bg-card-hover: #161d2b;
+    --border: #1c2536;
+    --border-light: #263044;
+    --text: #d8dce6;
+    --text-muted: #6b7a94;
+    --text-dim: #3d4d66;
+    --accent: #00d4aa;
+    --accent-dim: rgba(0,212,170,0.08);
+    --accent-mid: rgba(0,212,170,0.15);
+    --amber: #e8a838;
+    --amber-dim: rgba(232,168,56,0.1);
+    --blue: #4a90d9;
+    --rose: #d94a6e;
+    --serif: 'Instrument Serif', Georgia, serif;
+    --sans: 'DM Sans', -apple-system, sans-serif;
+    --mono: 'DM Mono', 'SF Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg-deep);
+    color: var(--text);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: rgba(0,212,170,0.25); color: #fff; }
+
+  /* ═══════ GRID BACKGROUND ═══════ */
+  .grid-bg {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(0,212,170,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,170,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .grid-bg::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 50% 40% at 50% 0%, transparent 0%, var(--bg-deep) 70%);
+  }
+
+  /* ═══════ NOISE TEXTURE ═══════ */
+  .noise {
+    position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0.35;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  }
+
+  /* ═══════ NAV ═══════ */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 0 48px;
+    background: rgba(8,11,18,0.7);
+    backdrop-filter: blur(24px) saturate(1.4);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.4s;
+  }
+  .nav.scrolled { background: rgba(8,11,18,0.92); }
+  .nav-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: var(--mono); font-size: 0.78rem; font-weight: 500;
+    color: var(--accent); letter-spacing: 0.04em;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .nav-logo .pulse {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(0,212,170,0.4); }
+    50% { opacity: 0.6; box-shadow: 0 0 0 6px rgba(0,212,170,0); }
+  }
+  .nav-links { display: flex; gap: 6px; }
+  .nav-links a {
+    font-family: var(--mono); font-size: 0.72rem; font-weight: 400;
+    color: var(--text-muted); text-decoration: none;
+    padding: 6px 12px; border-radius: 6px;
+    letter-spacing: 0.02em; transition: all 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); background: rgba(255,255,255,0.04); }
+  .nav-links a.active { color: var(--accent); background: var(--accent-dim); }
+
+  /* ═══════ LAYOUT ═══════ */
+  .page { position: relative; z-index: 2; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+  section { padding: 120px 0; }
+
+  /* ═══════ SECTION LABELS ═══════ */
+  .section-label {
+    font-family: var(--mono); font-size: 0.68rem; font-weight: 500;
+    color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase;
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 16px;
+  }
+  .section-label::before {
+    content: ''; width: 24px; height: 1px; background: var(--accent);
+  }
+  .section-heading {
+    font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400; line-height: 1.15; letter-spacing: -0.01em;
+    color: #fff; margin-bottom: 20px;
+  }
+  .section-desc {
+    font-size: 0.92rem; color: var(--text-muted);
+    max-width: 560px; line-height: 1.7;
+  }
+
+  /* ═══════ HERO ═══════ */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding-top: 64px;
+  }
+  .hero-canvas {
+    position: absolute; inset: 0; z-index: 0;
+  }
+  .hero-content { position: relative; z-index: 1; width: 100%; }
+  .hero-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+
+  .hero-tag {
+    font-family: var(--mono); font-size: 0.72rem; font-weight: 400;
+    color: var(--accent); letter-spacing: 0.08em;
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px; border-radius: 20px;
+    border: 1px solid rgba(0,212,170,0.2);
+    background: var(--accent-dim);
+    margin-bottom: 28px;
+  }
+  .hero-name {
+    font-family: var(--serif); font-size: clamp(3rem, 6vw, 5rem);
+    font-weight: 400; line-height: 1.05; letter-spacing: -0.02em;
+    color: #fff; margin-bottom: 8px;
+  }
+  .hero-title {
+    font-family: var(--serif); font-style: italic;
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+    color: var(--accent); font-weight: 400;
+    margin-bottom: 24px;
+  }
+  .hero-desc {
+    font-size: 1rem; color: var(--text-muted); max-width: 460px;
+    line-height: 1.75; margin-bottom: 36px;
+  }
+  .hero-links { display: flex; gap: 12px; }
+  .hero-links a {
+    font-family: var(--mono); font-size: 0.75rem; font-weight: 400;
+    color: var(--text-muted); text-decoration: none;
+    padding: 10px 20px; border-radius: 8px;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; gap: 8px;
+    transition: all 0.25s;
+    letter-spacing: 0.02em;
+  }
+  .hero-links a:hover {
+    color: var(--accent); border-color: rgba(0,212,170,0.3);
+    background: var(--accent-dim);
+  }
+  .hero-links a svg { width: 14px; height: 14px; }
+
+  /* Hero viz panel */
+  .hero-viz {
+    position: relative; height: 420px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    padding: 24px;
+  }
+  .viz-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 20px;
+  }
+  .viz-title {
+    font-family: var(--mono); font-size: 0.7rem;
+    color: var(--text-muted); letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .viz-live {
+    font-family: var(--mono); font-size: 0.65rem;
+    color: var(--accent); display: flex; align-items: center; gap: 6px;
+  }
+  .viz-live .dot {
+    width: 5px; height: 5px; border-radius: 50%; background: var(--accent);
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+  .hero-chart { width: 100%; height: calc(100% - 50px); }
+
+  /* ═══════ ABOUT ═══════ */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+    margin-top: 48px;
+  }
+  .about-text {
+    font-size: 1.05rem; color: var(--text-muted); line-height: 1.85;
+  }
+  .about-text strong { color: var(--text); font-weight: 500; }
+  .about-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .metric-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 24px;
+    transition: all 0.3s;
+  }
+  .metric-card:hover {
+    border-color: var(--border-light);
+    transform: translateY(-2px);
+  }
+  .metric-value {
+    font-family: var(--serif); font-size: 2.4rem;
+    color: #fff; line-height: 1; margin-bottom: 6px;
+  }
+  .metric-value span { color: var(--accent); }
+  .metric-label {
+    font-family: var(--mono); font-size: 0.68rem;
+    color: var(--text-muted); letter-spacing: 0.04em;
+  }
+
+  /* ═══════ SKILLS ═══════ */
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+    margin-top: 48px;
+  }
+  .skill-category {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 28px 24px;
+    transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .skill-category:hover {
+    border-color: var(--border-light);
+    transform: translateY(-3px);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.3);
+  }
+  .skill-category::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .skill-category:hover::before { opacity: 1; }
+  .skill-cat-icon {
+    width: 36px; height: 36px; border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 18px; font-size: 0.85rem;
+  }
+  .skill-cat-name {
+    font-family: var(--mono); font-size: 0.68rem; font-weight: 500;
+    color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .skill-tag {
+    font-family: var(--mono); font-size: 0.72rem; font-weight: 400;
+    color: var(--text); padding: 5px 12px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 6px; transition: all 0.2s;
+  }
+  .skill-tag:hover {
+    background: var(--accent-dim); border-color: rgba(0,212,170,0.25);
+    color: var(--accent);
+  }
+
+  /* Skill bars */
+  .skill-bars { margin-top: 36px; }
+  .skill-bar-row {
+    display: grid; grid-template-columns: 100px 1fr 40px;
+    align-items: center; gap: 16px; margin-bottom: 10px;
+  }
+  .skill-bar-name {
+    font-family: var(--mono); font-size: 0.72rem; color: var(--text-muted);
+    text-align: right;
+  }
+  .skill-bar-track {
+    height: 4px; background: var(--border); border-radius: 2px;
+    overflow: hidden; position: relative;
+  }
+  .skill-bar-fill {
+    height: 100%; border-radius: 2px;
+    background: linear-gradient(90deg, var(--accent), #00e6b8);
+    transform-origin: left; animation: barGrow 1.5s ease-out forwards;
+    transform: scaleX(0);
+  }
+  @keyframes barGrow { to { transform: scaleX(1); } }
+  .skill-bar-pct {
+    font-family: var(--mono); font-size: 0.68rem; color: var(--text-dim);
+  }
+
+  /* ═══════ EXPERIENCE ═══════ */
+  .experience-list { margin-top: 48px; }
+  .exp-item {
+    display: grid; grid-template-columns: 200px 1fr;
+    gap: 48px; padding: 40px 0;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+  .exp-item:last-child { border-bottom: none; }
+  .exp-meta {}
+  .exp-dates {
+    font-family: var(--mono); font-size: 0.72rem;
+    color: var(--accent); letter-spacing: 0.04em;
+    margin-bottom: 4px;
+  }
+  .exp-company {
+    font-size: 0.88rem; font-weight: 600; color: var(--text);
+    margin-bottom: 2px;
+  }
+  .exp-location {
+    font-family: var(--mono); font-size: 0.7rem; color: var(--text-dim);
+  }
+  .exp-role {
+    font-family: var(--serif); font-size: 1.35rem;
+    color: #fff; margin-bottom: 16px;
+  }
+  .exp-bullets { list-style: none; }
+  .exp-bullets li {
+    font-size: 0.88rem; color: var(--text-muted);
+    padding-left: 20px; position: relative;
+    margin-bottom: 10px; line-height: 1.65;
+  }
+  .exp-bullets li::before {
+    content: '';
+    position: absolute; left: 0; top: 9px;
+    width: 6px; height: 6px; border-radius: 50%;
+    border: 1.5px solid var(--accent);
+  }
+  .exp-highlight {
+    color: var(--text); font-weight: 500;
+  }
+
+  /* ═══════ PROJECTS ═══════ */
+  .projects-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+    margin-top: 48px;
+  }
+  .project-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 32px 28px;
+    transition: all 0.35s; position: relative; overflow: hidden;
+    cursor: default;
+  }
+  .project-card:hover {
+    border-color: var(--border-light);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+  .project-viz {
+    height: 100px; margin: -8px -4px 20px;
+    position: relative; overflow: hidden;
+    border-radius: 8px;
+  }
+  .project-num {
+    font-family: var(--serif); font-size: 4rem;
+    position: absolute; top: -10px; right: 0;
+    color: rgba(255,255,255,0.03); line-height: 1;
+    font-style: italic;
+  }
+  .project-name {
+    font-family: var(--serif); font-size: 1.3rem;
+    color: #fff; margin-bottom: 10px;
+  }
+  .project-desc {
+    font-size: 0.85rem; color: var(--text-muted);
+    line-height: 1.65; margin-bottom: 18px;
+  }
+  .project-stack { display: flex; flex-wrap: wrap; gap: 6px; }
+  .project-stack-tag {
+    font-family: var(--mono); font-size: 0.65rem;
+    color: var(--text-dim); padding: 3px 10px;
+    border: 1px solid var(--border); border-radius: 5px;
+    letter-spacing: 0.03em;
+  }
+
+  /* ═══════ EDUCATION ═══════ */
+  .edu-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+    margin-top: 48px;
+  }
+  .edu-item {
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 24px;
+  }
+  .edu-item:last-child { border-bottom: none; margin-bottom: 0; }
+  .edu-degree {
+    font-family: var(--serif); font-size: 1.2rem; color: #fff;
+    margin-bottom: 4px;
+  }
+  .edu-school {
+    font-size: 0.88rem; color: var(--text-muted); margin-bottom: 2px;
+  }
+  .edu-year {
+    font-family: var(--mono); font-size: 0.72rem; color: var(--text-dim);
+  }
+  .cert-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px 20px;
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 10px; margin-bottom: 10px;
+    transition: all 0.2s;
+  }
+  .cert-item:hover { border-color: var(--border-light); }
+  .cert-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem; flex-shrink: 0;
+  }
+  .cert-name { font-size: 0.88rem; font-weight: 500; color: var(--text); }
+  .cert-issuer {
+    font-family: var(--mono); font-size: 0.7rem; color: var(--text-dim);
+  }
+
+  /* ═══════ CONTACT ═══════ */
+  .contact-section {
+    text-align: center;
+    padding: 120px 0 100px;
+  }
+  .contact-heading {
+    font-family: var(--serif); font-size: clamp(2.2rem, 4vw, 3.5rem);
+    color: #fff; margin-bottom: 16px; font-style: italic;
+  }
+  .contact-sub {
+    font-size: 0.95rem; color: var(--text-muted);
+    margin-bottom: 40px; max-width: 440px; margin-left: auto; margin-right: auto;
+  }
+  .contact-links {
+    display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;
+  }
+  .contact-btn {
+    font-family: var(--mono); font-size: 0.78rem; font-weight: 400;
+    color: var(--text); text-decoration: none;
+    padding: 12px 28px; border-radius: 10px;
+    border: 1px solid var(--border);
+    display: inline-flex; align-items: center; gap: 10px;
+    transition: all 0.25s; letter-spacing: 0.02em;
+  }
+  .contact-btn:hover {
+    border-color: rgba(0,212,170,0.4);
+    background: var(--accent-dim);
+    color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .contact-btn.primary {
+    background: var(--accent); color: var(--bg-deep);
+    border-color: var(--accent); font-weight: 500;
+  }
+  .contact-btn.primary:hover {
+    background: #00e6b8; box-shadow: 0 8px 32px rgba(0,212,170,0.25);
+  }
+  .contact-btn svg { width: 14px; height: 14px; }
+
+  /* ═══════ FOOTER ═══════ */
+  .footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 48px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-text {
+    font-family: var(--mono); font-size: 0.68rem; color: var(--text-dim);
+  }
+
+  /* ═══════ REVEAL ANIMATIONS ═══════ */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1; transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ═══════ RESPONSIVE ═══════ */
+  @media (max-width: 960px) {
+    .container { padding: 0 24px; }
+    .nav { padding: 0 24px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+    .hero-viz { height: 280px; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    .exp-item { grid-template-columns: 1fr; gap: 12px; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .edu-grid { grid-template-columns: 1fr; gap: 40px; }
+    .footer { flex-direction: column; gap: 12px; padding: 24px; }
+  }
+  @media (max-width: 640px) {
+    section { padding: 80px 0; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+<div class="noise"></div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <div class="nav-logo"><span class="pulse"></span> christian.maldonado</div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact" class="active">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page">
+
+<!-- ═══════ HERO ═══════ -->
+<section class="hero">
+  <canvas class="hero-canvas" id="heroCanvas"></canvas>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-tag">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            OPEN TO OPPORTUNITIES
+          </div>
+          <h1 class="hero-name">Christian Maldonado</h1>
+          <div class="hero-title">Senior Data Analyst</div>
+          <p class="hero-desc">
+            Analytical and creative data analyst with 6+ years of experience across Sales, Marketing, HR, and Finance. Originally from Atlanta, GA &mdash; now based in Berlin. I specialize in uncovering business inefficiencies and growth opportunities through data storytelling, statistical analysis, and executive dashboards.
+          </p>
+          <div class="hero-links">
+            <a href="https://LinkedIn.com/in/ChristianMal" target="_blank">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              LinkedIn
+            </a>
+            <a href="https://Tinyurl.com/CM-TableauResume" target="_blank">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>
+              Tableau Portfolio
+            </a>
+            <a href="mailto:C.maldonado424@gmail.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              Email
+            </a>
+          </div>
+        </div>
+        <div class="hero-viz">
+          <div class="viz-header">
+            <div class="viz-title">Sales Performance Dashboard</div>
+            <div class="viz-live"><span class="dot"></span> Live Dashboard</div>
+          </div>
+          <svg class="hero-chart" id="heroChart" viewBox="0 0 500 320"></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ ABOUT ═══════ -->
+<section id="about">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">01 &mdash; About</div>
+      <h2 class="section-heading">Data is noise until<br>someone finds the signal</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal reveal-delay-1">
+        <p>
+          With <strong>6+ years</strong> of experience across Sales, Marketing, HR, and Finance domains, I specialize in uncovering business inefficiencies and growth opportunities through <strong>data storytelling</strong>, statistical analysis, and executive dashboards.
+        </p>
+        <br>
+        <p>
+          I've built and delivered <strong>dynamic Power BI and Tableau dashboards</strong> used by sales directors and VP-level stakeholders, designed <strong>value realization frameworks</strong> that cut analysis cycle time by 55%, and integrated analytics directly into <strong>Salesforce CRM</strong> workflows for 500+ sales reps.
+        </p>
+        <br>
+        <p>
+          My approach blends strong technical skills in <strong>SQL, Python, and ETL</strong> with a deep understanding of business context &mdash; partnering cross-functionally with product, marketing, finance, and data science teams to <strong>define KPIs, surface insights, and drive strategic decisions</strong>.
+        </p>
+      </div>
+      <div class="about-metrics reveal reveal-delay-2">
+        <div class="metric-card">
+          <div class="metric-value">6<span>+</span></div>
+          <div class="metric-label">Years Experience</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">55<span>%</span></div>
+          <div class="metric-label">Cycle Time Reduction</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">500<span>+</span></div>
+          <div class="metric-label">Sales Reps Enabled</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">50<span>k</span></div>
+          <div class="metric-label">Monthly Dashboard Views</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ SKILLS ═══════ -->
+<section id="skills">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">02 &mdash; Skills</div>
+      <h2 class="section-heading">Technical toolkit</h2>
+      <p class="section-desc">Deep experience across the modern data stack, from querying and ETL to visualization and forecasting.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-category reveal reveal-delay-1">
+        <div class="skill-cat-icon" style="background:var(--accent-dim);color:var(--accent);">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <div class="skill-cat-name">Tools</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Tableau</span>
+          <span class="skill-tag">Power BI</span>
+          <span class="skill-tag">Looker</span>
+          <span class="skill-tag">Excel (Advanced)</span>
+          <span class="skill-tag">BigQuery</span>
+          <span class="skill-tag">GCP</span>
+          <span class="skill-tag">SSMS</span>
+        </div>
+      </div>
+      <div class="skill-category reveal reveal-delay-2">
+        <div class="skill-cat-icon" style="background:var(--amber-dim);color:var(--amber);">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </div>
+        <div class="skill-cat-name">Languages &amp; Skills</div>
+        <div class="skill-tags">
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">DAX</span>
+          <span class="skill-tag">Data Visualization</span>
+          <span class="skill-tag">ETL</span>
+        </div>
+      </div>
+      <div class="skill-category reveal reveal-delay-3">
+        <div class="skill-cat-icon" style="background:rgba(74,144,217,0.1);color:var(--blue);">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <div class="skill-cat-name">Methods</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Forecasting</span>
+          <span class="skill-tag">Regression</span>
+          <span class="skill-tag">KPI Design</span>
+          <span class="skill-tag">A/B Testing</span>
+          <span class="skill-tag">Statistical Analysis</span>
+        </div>
+      </div>
+      <div class="skill-category reveal reveal-delay-4">
+        <div class="skill-cat-icon" style="background:rgba(217,74,110,0.1);color:var(--rose);">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </div>
+        <div class="skill-cat-name">Platforms</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Salesforce</span>
+          <span class="skill-tag">Jira</span>
+          <span class="skill-tag">Confluence</span>
+          <span class="skill-tag">Power Automate</span>
+          <span class="skill-tag">Scrum/Agile</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-bars reveal">
+      <div class="skill-bar-row">
+        <div class="skill-bar-name">SQL</div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" style="width:97%"></div></div>
+        <div class="skill-bar-pct">97%</div>
+      </div>
+      <div class="skill-bar-row">
+        <div class="skill-bar-name">Tableau</div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" style="width:95%"></div></div>
+        <div class="skill-bar-pct">95%</div>
+      </div>
+      <div class="skill-bar-row">
+        <div class="skill-bar-name">Power BI</div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" style="width:93%"></div></div>
+        <div class="skill-bar-pct">93%</div>
+      </div>
+      <div class="skill-bar-row">
+        <div class="skill-bar-name">Python</div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" style="width:85%"></div></div>
+        <div class="skill-bar-pct">85%</div>
+      </div>
+      <div class="skill-bar-row">
+        <div class="skill-bar-name">BigQuery</div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" style="width:88%"></div></div>
+        <div class="skill-bar-pct">88%</div>
+      </div>
+      <div class="skill-bar-row">
+        <div class="skill-bar-name">Excel</div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" style="width:92%"></div></div>
+        <div class="skill-bar-pct">92%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ EXPERIENCE ═══════ -->
+<section id="experience">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">03 &mdash; Experience</div>
+      <h2 class="section-heading">Where the data led</h2>
+    </div>
+    <div class="experience-list">
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <div class="exp-dates">Apr 2024 &mdash; Present</div>
+          <div class="exp-company">Masco Support Services</div>
+          <div class="exp-location">Delta Faucet at Home Depot</div>
+        </div>
+        <div>
+          <div class="exp-role">Senior Sales Analyst</div>
+          <ul class="exp-bullets">
+            <li>Created and delivered <span class="exp-highlight">dynamic Power BI dashboards</span> using advanced DAX formulas and high-volume ETL workflows, enabling sales directors and VP-level stakeholders to monitor sales performance, promotions, and inventory in real-time</li>
+            <li>Conducted promotional tracking and post-event analysis to identify sales lift and assess ROI &mdash; achieved an average <span class="exp-highlight">20% decrease in lost sales</span> through improved promo planning and timely inventory recommendations</li>
+            <li>Coordinated with data engineers and QA testers to support <span class="exp-highlight">UAT for migration</span> from legacy data cubes to a modern Power BI platform; ensured reporting continuity and successful adoption among <span class="exp-highlight">30+ business users</span></li>
+            <li>Collaborated with peer analysts to define <span class="exp-highlight">standardized KPIs and reporting templates</span> using Power BI and SQL, enhancing alignment across Lowe's, Menards, and Home Depot reviews</li>
+          </ul>
+        </div>
+      </div>
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <div class="exp-dates">Jun 2022 &mdash; Apr 2024</div>
+          <div class="exp-company">Home Depot | Pro CRM</div>
+          <div class="exp-location">Atlanta, GA</div>
+        </div>
+        <div>
+          <div class="exp-role">Senior Data Analyst &mdash; Pro Insights</div>
+          <ul class="exp-bullets">
+            <li>Developed and implemented a <span class="exp-highlight">value realization framework</span> for THD Pro CRM initiatives, reducing data analysis cycle time by <span class="exp-highlight">55%</span> and improving insight into the impact of deployed enhancements</li>
+            <li>Partnered with cross-functional Agile teams &mdash; product managers, Salesforce admins, and IT &mdash; to support <span class="exp-highlight">30+ data initiatives</span>; led KPI design and analysis for 12+ key programs, surfacing insights on productivity, revenue, and CSAT</li>
+            <li>Mentored and trained <span class="exp-highlight">2 junior analysts</span> on ETL best practices, enhancing quality and efficiency; contributed to a <span class="exp-highlight">60% increase</span> in completed requests</li>
+          </ul>
+        </div>
+      </div>
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <div class="exp-dates">Jan 2021 &mdash; Jun 2022</div>
+          <div class="exp-company">Home Depot | Pro CRM</div>
+          <div class="exp-location">Atlanta, GA</div>
+        </div>
+        <div>
+          <div class="exp-role">Data Analyst &mdash; Pro Customer Execution</div>
+          <ul class="exp-bullets">
+            <li>Partnered with marketing, finance, and data science teams to define KPIs, source data, and integrate <span class="exp-highlight">Tableau reports into Salesforce</span> for 500+ sales reps, averaging <span class="exp-highlight">50k monthly views</span></li>
+            <li>Created <span class="exp-highlight">SQL-driven dashboards</span> and ad hoc Salesforce reports to identify adoption trends of a newly launched trade credit program, informing targeted outreach strategies</li>
+            <li>Boosted Analytics <span class="exp-highlight">CSAT scores by 45% YoY</span> through execution of feedback-driven roadmap projects, including dashboard optimization and enhanced user training programs</li>
+          </ul>
+        </div>
+      </div>
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <div class="exp-dates">Jun 2016 &mdash; Dec 2020</div>
+          <div class="exp-company">AVS Underwriting LLC</div>
+          <div class="exp-location">Atlanta, GA</div>
+        </div>
+        <div>
+          <div class="exp-role">Data Analyst</div>
+          <ul class="exp-bullets">
+            <li>Automated reporting using Excel, Power Automate, and Tableau to analyze <span class="exp-highlight">500k+ medical records</span>; supported <span class="exp-highlight">$250k in revenue</span> and boosted client retention by <span class="exp-highlight">50%</span> through data transparency and trend-driven insights</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ PROJECTS ═══════ -->
+<section id="projects">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">04 &mdash; Projects</div>
+      <h2 class="section-heading">Selected work</h2>
+      <p class="section-desc">Key initiatives across sales analytics, CRM optimization, and business intelligence.</p>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card reveal reveal-delay-1">
+        <div class="project-viz">
+          <svg width="100%" height="100%" viewBox="0 0 400 100" preserveAspectRatio="none">
+            <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--accent)" stop-opacity="0.25"/><stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>
+            <rect x="20" y="50" width="30" height="50" fill="var(--accent)" opacity="0.15" rx="3"/>
+            <rect x="70" y="30" width="30" height="70" fill="var(--accent)" opacity="0.2" rx="3"/>
+            <rect x="120" y="45" width="30" height="55" fill="var(--accent)" opacity="0.15" rx="3"/>
+            <rect x="170" y="15" width="30" height="85" fill="var(--accent)" opacity="0.3" rx="3"/>
+            <rect x="220" y="35" width="30" height="65" fill="var(--accent)" opacity="0.2" rx="3"/>
+            <rect x="270" y="10" width="30" height="90" fill="var(--accent)" opacity="0.35" rx="3"/>
+            <rect x="320" y="25" width="30" height="75" fill="var(--accent)" opacity="0.25" rx="3"/>
+            <rect x="370" y="5" width="30" height="95" fill="var(--accent)" opacity="0.4" rx="3"/>
+          </svg>
+          <div class="project-num">01</div>
+        </div>
+        <div class="project-name">Delta Faucet Sales Performance Platform</div>
+        <div class="project-desc">End-to-end Power BI dashboard suite with advanced DAX and ETL workflows enabling real-time sales monitoring, promotional tracking, and inventory insights for VP-level stakeholders. Achieved 20% reduction in lost sales.</div>
+        <div class="project-stack">
+          <span class="project-stack-tag">Power BI</span>
+          <span class="project-stack-tag">DAX</span>
+          <span class="project-stack-tag">SQL</span>
+          <span class="project-stack-tag">ETL</span>
+          <span class="project-stack-tag">SSMS</span>
+        </div>
+      </div>
+      <div class="project-card reveal reveal-delay-2">
+        <div class="project-viz">
+          <svg width="100%" height="100%" viewBox="0 0 400 100" preserveAspectRatio="none">
+            <defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--amber)" stop-opacity="0.25"/><stop offset="100%" stop-color="var(--amber)" stop-opacity="0"/></linearGradient></defs>
+            <path d="M0 80 Q50 70 100 60 T200 35 T300 25 T400 15 V100 H0Z" fill="url(#g2)"/>
+            <path d="M0 80 Q50 70 100 60 T200 35 T300 25 T400 15" fill="none" stroke="var(--amber)" stroke-width="2" opacity="0.6"/>
+            <circle cx="200" cy="35" r="4" fill="var(--amber)" opacity="0.6"/>
+          </svg>
+          <div class="project-num">02</div>
+        </div>
+        <div class="project-name">CRM Value Realization Framework</div>
+        <div class="project-desc">Designed a framework to measure the impact of CRM enhancements at Home Depot Pro, reducing data analysis cycle time by 55% and surfacing actionable insights on productivity, revenue, and CSAT across 30+ initiatives.</div>
+        <div class="project-stack">
+          <span class="project-stack-tag">SQL</span>
+          <span class="project-stack-tag">Tableau</span>
+          <span class="project-stack-tag">Salesforce</span>
+          <span class="project-stack-tag">BigQuery</span>
+          <span class="project-stack-tag">Agile</span>
+        </div>
+      </div>
+      <div class="project-card reveal reveal-delay-3">
+        <div class="project-viz">
+          <svg width="100%" height="100%" viewBox="0 0 400 100" preserveAspectRatio="none">
+            <defs><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--blue)" stop-opacity="0.2"/><stop offset="100%" stop-color="var(--blue)" stop-opacity="0"/></linearGradient></defs>
+            <circle cx="80" cy="50" r="35" fill="var(--blue)" opacity="0.08"/>
+            <circle cx="80" cy="50" r="35" fill="none" stroke="var(--blue)" opacity="0.2" stroke-width="1"/>
+            <circle cx="200" cy="50" r="30" fill="var(--accent)" opacity="0.08"/>
+            <circle cx="200" cy="50" r="30" fill="none" stroke="var(--accent)" opacity="0.2" stroke-width="1"/>
+            <circle cx="310" cy="50" r="25" fill="var(--amber)" opacity="0.08"/>
+            <circle cx="310" cy="50" r="25" fill="none" stroke="var(--amber)" opacity="0.2" stroke-width="1"/>
+            <line x1="115" y1="50" x2="170" y2="50" stroke="var(--text-dim)" stroke-width="1" stroke-dasharray="4"/>
+            <line x1="230" y1="50" x2="285" y2="50" stroke="var(--text-dim)" stroke-width="1" stroke-dasharray="4"/>
+          </svg>
+          <div class="project-num">03</div>
+        </div>
+        <div class="project-name">Salesforce-Integrated Analytics Suite</div>
+        <div class="project-desc">Embedded Tableau reports directly into Salesforce CRM for 500+ Pro sales reps, averaging 50k monthly views. Created SQL-driven dashboards tracking trade credit adoption and targeted outreach KPIs.</div>
+        <div class="project-stack">
+          <span class="project-stack-tag">Tableau</span>
+          <span class="project-stack-tag">Salesforce</span>
+          <span class="project-stack-tag">SQL</span>
+          <span class="project-stack-tag">BigQuery</span>
+          <span class="project-stack-tag">GCP</span>
+        </div>
+      </div>
+      <div class="project-card reveal reveal-delay-4">
+        <div class="project-viz">
+          <svg width="100%" height="100%" viewBox="0 0 400 100" preserveAspectRatio="none">
+            <defs><linearGradient id="g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--rose)" stop-opacity="0.2"/><stop offset="100%" stop-color="var(--rose)" stop-opacity="0"/></linearGradient></defs>
+            <path d="M0 70 L60 50 L120 60 L180 30 L240 45 L300 25 L360 35 L400 15" fill="none" stroke="var(--rose)" stroke-width="1.5" opacity="0.5"/>
+            <path d="M0 70 L60 50 L120 60 L180 30 L240 45 L300 25 L360 35 L400 15 V100 H0Z" fill="url(#g4)"/>
+            <circle cx="180" cy="30" r="4" fill="var(--rose)" opacity="0.6"/>
+            <circle cx="300" cy="25" r="4" fill="var(--rose)" opacity="0.6"/>
+          </svg>
+          <div class="project-num">04</div>
+        </div>
+        <div class="project-name">Medical Records Analytics Automation</div>
+        <div class="project-desc">Automated reporting pipeline analyzing 500k+ medical records using Excel, Power Automate, and Tableau. Supported $250k in revenue and boosted client retention by 50% through data transparency and trend-driven insights.</div>
+        <div class="project-stack">
+          <span class="project-stack-tag">Tableau</span>
+          <span class="project-stack-tag">Excel</span>
+          <span class="project-stack-tag">Power Automate</span>
+          <span class="project-stack-tag">SQL</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ EDUCATION ═══════ -->
+<section id="education">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">05 &mdash; Education</div>
+      <h2 class="section-heading">Background &amp; credentials</h2>
+    </div>
+    <div class="edu-grid">
+      <div class="reveal reveal-delay-1">
+        <div class="edu-item">
+          <div class="edu-degree">B.B.A. in Actuarial Science, Cum Laude</div>
+          <div class="edu-school">Georgia State University</div>
+          <div class="edu-year">Atlanta, GA</div>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div class="cert-item">
+          <div class="cert-icon" style="background:var(--accent-dim);color:var(--accent);">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <div>
+            <div class="cert-name">Google Data Analytics Certification</div>
+            <div class="cert-issuer">Google &middot; Advanced SQL, Python, and Excel</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CONTACT ═══════ -->
+<section id="contact" class="contact-section">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label" style="justify-content:center;">06 &mdash; Contact</div>
+      <h2 class="contact-heading">Let's build something<br>from the data</h2>
+      <p class="contact-sub">Based in Berlin with a sponsored work visa. Open to Senior Data Analyst, Lead Analyst, and BI roles across Europe.</p>
+      <div class="contact-links">
+        <a href="mailto:C.maldonado424@gmail.com" class="contact-btn primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          C.maldonado424@gmail.com
+        </a>
+        <a href="https://LinkedIn.com/in/ChristianMal" target="_blank" class="contact-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+        <a href="https://Tinyurl.com/CM-TableauResume" target="_blank" class="contact-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>
+          Tableau Portfolio
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div><!-- .page -->
+
+<footer class="footer">
+  <div class="footer-text">&copy; 2026 Christian Maldonado &middot; Senior Data Analyst &middot; Berlin, DE</div>
+  <div class="footer-text">Built with data-driven precision</div>
+</footer>
+
+<script>
+// ═══════ HERO CANVAS: Floating data points ═══════
+(() => {
+  const canvas = document.getElementById('heroCanvas');
+  const ctx = canvas.getContext('2d');
+  let w, h, particles = [];
+
+  function resize() {
+    w = canvas.width = canvas.offsetWidth * 2;
+    h = canvas.height = canvas.offsetHeight * 2;
+    ctx.scale(1, 1);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  for (let i = 0; i < 60; i++) {
+    particles.push({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.4,
+      vy: (Math.random() - 0.5) * 0.4,
+      r: Math.random() * 2 + 0.5,
+      opacity: Math.random() * 0.3 + 0.05
+    });
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    particles.forEach(p => {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0) p.x = w; if (p.x > w) p.x = 0;
+      if (p.y < 0) p.y = h; if (p.y > h) p.y = 0;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(0,212,170,${p.opacity})`;
+      ctx.fill();
+    });
+    // Connect nearby particles
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 150) {
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.strokeStyle = `rgba(0,212,170,${0.04 * (1 - dist / 150)})`;
+          ctx.lineWidth = 0.5;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ═══════ HERO SVG CHART: Animated area chart ═══════
+(() => {
+  const svg = document.getElementById('heroChart');
+  const W = 500, H = 320;
+  const data = [40, 55, 48, 72, 65, 88, 78, 95, 110, 105, 125, 140, 135, 155, 148, 170, 165, 185, 195, 190, 210, 220, 205, 235];
+  const max = Math.max(...data);
+  const stepX = W / (data.length - 1);
+  const pad = 20;
+
+  // Area gradient
+  const defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+  defs.innerHTML = `
+    <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#00d4aa" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#00d4aa" stop-opacity="0.01"/>
+    </linearGradient>
+  `;
+  svg.appendChild(defs);
+
+  // Grid lines
+  for (let i = 0; i <= 4; i++) {
+    const y = pad + ((H - pad * 2) / 4) * i;
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    Object.entries({x1: 0, y1: y, x2: W, y2: y, stroke: '#1c2536', 'stroke-width': 0.5}).forEach(([k,v]) => line.setAttribute(k, v));
+    svg.appendChild(line);
+  }
+
+  const points = data.map((d, i) => ({
+    x: i * stepX,
+    y: pad + (H - pad * 2) * (1 - d / max)
+  }));
+
+  // Area
+  let areaD = `M${points[0].x},${points[0].y}`;
+  for (let i = 1; i < points.length; i++) {
+    const cx = (points[i-1].x + points[i].x) / 2;
+    areaD += ` C${cx},${points[i-1].y} ${cx},${points[i].y} ${points[i].x},${points[i].y}`;
+  }
+  areaD += ` L${points[points.length-1].x},${H} L${points[0].x},${H} Z`;
+  const area = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  area.setAttribute('d', areaD);
+  area.setAttribute('fill', 'url(#areaGrad)');
+  svg.appendChild(area);
+
+  // Line
+  let lineD = `M${points[0].x},${points[0].y}`;
+  for (let i = 1; i < points.length; i++) {
+    const cx = (points[i-1].x + points[i].x) / 2;
+    lineD += ` C${cx},${points[i-1].y} ${cx},${points[i].y} ${points[i].x},${points[i].y}`;
+  }
+  const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  line.setAttribute('d', lineD);
+  line.setAttribute('fill', 'none');
+  line.setAttribute('stroke', '#00d4aa');
+  line.setAttribute('stroke-width', '2');
+  line.setAttribute('opacity', '0.8');
+  const len = line.getTotalLength();
+  line.style.strokeDasharray = len;
+  line.style.strokeDashoffset = len;
+  line.style.animation = 'drawLine 2.5s ease forwards 0.5s';
+  svg.appendChild(line);
+
+  // Dots on key points
+  [5, 11, 17, 23].forEach((idx, i) => {
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('cx', points[idx].x);
+    c.setAttribute('cy', points[idx].y);
+    c.setAttribute('r', '4');
+    c.setAttribute('fill', '#00d4aa');
+    c.setAttribute('opacity', '0');
+    c.style.animation = `fadeIn 0.4s ease forwards ${1.5 + i * 0.2}s`;
+    svg.appendChild(c);
+
+    // Value label
+    const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    t.setAttribute('x', points[idx].x);
+    t.setAttribute('y', points[idx].y - 12);
+    t.setAttribute('text-anchor', 'middle');
+    t.setAttribute('fill', '#6b7a94');
+    t.setAttribute('font-family', 'DM Mono, monospace');
+    t.setAttribute('font-size', '10');
+    t.setAttribute('opacity', '0');
+    t.textContent = `$${data[idx]}K`;
+    t.style.animation = `fadeIn 0.4s ease forwards ${1.7 + i * 0.2}s`;
+    svg.appendChild(t);
+  });
+
+  // Add CSS animation
+  const style = document.createElement('style');
+  style.textContent = `
+    @keyframes drawLine { to { stroke-dashoffset: 0; } }
+    @keyframes fadeIn { to { opacity: 1; } }
+  `;
+  document.head.appendChild(style);
+})();
+
+// ═══════ NAV SCROLL ═══════
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// ═══════ NAV ACTIVE LINK ═══════
+const navLinks = document.querySelectorAll('.nav-links a');
+const sectionEls = document.querySelectorAll('section[id]');
+const navObs = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(a => a.classList.remove('active'));
+      const link = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
+      if (link) link.classList.add('active');
+    }
+  });
+}, { rootMargin: '-30% 0px -70% 0px' });
+sectionEls.forEach(s => navObs.observe(s));
+
+// ═══════ SCROLL REVEAL ═══════
+const reveals = document.querySelectorAll('.reveal');
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+reveals.forEach(el => revealObs.observe(el));
+
+// ═══════ SKILL BAR ANIMATION ON SCROLL ═══════
+const skillBars = document.querySelectorAll('.skill-bar-fill');
+const barObs = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.animationPlayState = 'running';
+    }
+  });
+}, { threshold: 0.5 });
+skillBars.forEach(bar => {
+  bar.style.animationPlayState = 'paused';
+  barObs.observe(bar);
+});
+</script>
+</body>
+</html>
